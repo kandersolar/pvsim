@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=80", "setuptools_scm[simple]>=9.2"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "pvsim"
+dynamic = ["version"]
+authors = [
+  { name="Kevin Anderson" },
+]
+description = "A simple PV performance model for single-axis tracking solar parks."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "pandas",
+    "pvlib",
+    "scipy",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+license = "BSD-3-Clause"
+license-files = ["LICEN[CS]E*"]
+
+
+[project.urls]
+Homepage = "https://github.com/kandersolar/pvsim"
+Issues = "https://github.com/kandersolar/pvsim/issues"
+
+
+[project.optional-dependencies]
+
+
+[tool.setuptools]
+# do not include all non-python files in the bdist by default, but select them manually
+# https://setuptools.pypa.io/en/latest/userguide/datafiles.html#interplay-between-these-keywords (2024-10-22)
+include-package-data = false  # true by default
+
+[tool.setuptools_scm]
+
