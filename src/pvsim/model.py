@@ -3,7 +3,7 @@ import pandas as pd
 import pvlib
 from scipy.interpolate import interp1d
 
-import pvsim
+from pvsim import ivmismatch
 
 
 #cecmods = pvlib.pvsystem.retrieve_sam(path='https://github.com/NREL/SAM/raw/refs/heads/patch/deploy/libraries/CEC%20Modules.csv')
@@ -52,8 +52,8 @@ def get_module_ivs(sde_args):
     ]
     I_L_max = np.nanmax(sde_args[0])
     currents = np.linspace(0, I_L_max*1.1, 2000)[np.newaxis, :]
-    voltages_first = pvsim.ivmismatch._v_from_i_mismatch(currents, *sde_args_first, neg_v_limit=-15)
-    voltages_second = pvsim.ivmismatch._v_from_i_mismatch(currents, *sde_args_second, neg_v_limit=-15)
+    voltages_first = ivmismatch._v_from_i_mismatch(currents, *sde_args_first, neg_v_limit=-15)
+    voltages_second = ivmismatch._v_from_i_mismatch(currents, *sde_args_second, neg_v_limit=-15)
 
     return currents, voltages_first*6, voltages_second*6
 
@@ -339,4 +339,4 @@ def _run_sim(ghi, dni, dhi, temp_air, solar_zenith, solar_azimuth,
         "rel mismatch effect": pmp6 / pmp5 - 1,
         "abs mismatch effect": pmp6 - pmp5,
         "pmp": pmp6,
-    }, index=df.index)
+    }, index=ghi.index)
